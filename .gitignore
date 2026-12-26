@@ -1,0 +1,21 @@
+# Local configuration (copy config/config.example.php to config/config.php)
+/config/config.php
+/.env
+
+# Uploaded payout documents
+/storage/uploads/*
+!/storage/uploads/.gitignore
+!/storage/uploads/.htaccess
+
+# Logs and caches
+/error_log
+*.log
+/cache/
+/vendor/
+/node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,216 @@
+@charset "UTF-8";
+
+:root {
+  --slp-ink: #16224a;
+  --slp-primary: #274690;
+  --slp-sky: #3f7fd1;
+}
+
+body.landing {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 20000;
+  padding: .75rem 1rem;
+  background: #ffffff;
+  color: var(--slp-primary);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Headline font fallback now that the theme no longer loads remote webfonts. */
+#banner h1,
+.post h2,
+.post h3 {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+#banner {
+  min-height: 72vh;
+  background-color: #0f1c3f;
+}
+
+#banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 18, 45, 0.35) 0%, rgba(10, 18, 45, 0.72) 100%);
+}
+
+#banner .inner {
+  z-index: 2;
+}
+
+#banner h1 {
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+#banner p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.25em;
+}
+
+#banner .button.alt,
+.post .button.alt {
+  background-color: #f64747;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  border-radius: 2em;
+  font-weight: 600;
+}
+
+#banner .button.alt:hover,
+.post .button.alt:hover {
+  background-color: #d93a3a;
+}
+
+/* The original theme hides post content until scrolled into view. Keep it
+   readable in every browser, including with JavaScript disabled. */
+.post .inner,
+body.is-loading #banner .inner {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.post.gradient-a {
+  background: linear-gradient(135deg, #16224a 0%, #274690 55%, #3f7fd1 100%);
+}
+
+.post.gradient-b {
+  background: linear-gradient(135deg, #0f2f3f 0%, #155e63 55%, #2a9d8f 100%);
+}
+
+.post.gradient-c {
+  background: linear-gradient(135deg, #3a1c4f 0%, #6a2c91 55%, #a653c9 100%);
+}
+
+.post.gradient-d {
+  background: linear-gradient(135deg, #4a1f1f 0%, #a23b2a 55%, #e07a3f 100%);
+}
+
+.post.gradient-a .content,
+.post.gradient-a h2,
+.post.gradient-a h3,
+.post.gradient-a li,
+.post.gradient-b .content,
+.post.gradient-b h2,
+.post.gradient-b h3,
+.post.gradient-b li,
+.post.gradient-c .content,
+.post.gradient-c h2,
+.post.gradient-c h3,
+.post.gradient-c li,
+.post.gradient-d .content,
+.post.gradient-d h2,
+.post.gradient-d h3,
+.post.gradient-d li {
+  color: #ffffff;
+}
+
+.post .content p {
+  font-size: 1.05em;
+  line-height: 1.7;
+}
+
+.post ol,
+.post ul {
+  margin: 0 0 1.5em 1.25em;
+}
+
+.post ol li,
+.post ul li {
+  margin-bottom: .5em;
+}
+
+#footer .contact-form {
+  max-width: 44rem;
+  margin: 0 auto 2rem auto;
+}
+
+#footer .contact-form label {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .9em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+#footer .contact-form input,
+#footer .contact-form textarea {
+  width: 100%;
+}
+
+#footer .hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.landing .app-alert {
+  max-width: 44rem;
+  margin: 0 auto 1.25rem auto;
+  padding: .85rem 1rem;
+  border-radius: .35rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: #16224a;
+  font-weight: 600;
+}
+
+.landing .app-alert.alert-error {
+  color: #a61b1b;
+}
+
+#footer .app-alert {
+  border: 0;
+}
+
+.legal-page {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #ffffff;
+  color: #2b2d42;
+  min-height: 70vh;
+}
+
+.legal-page h2 {
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--slp-ink);
+  margin-bottom: 1.25rem;
+}
+
+.legal-page h3 {
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--slp-primary);
+  margin: 1.75rem 0 .6rem 0;
+  font-size: 1.15rem;
+}
+
+.legal-page p,
+.legal-page li {
+  line-height: 1.7;
+  color: #3d405b;
+}
+
+.legal-page ul,
+.legal-page ol {
+  margin: 0 0 1rem 1.25rem;
+}
+
+.legal-page .legal-updated {
+  color: #6b7280;
+  font-size: .9rem;
+}

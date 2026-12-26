@@ -1,0 +1,22 @@
+# Sports League Platform - Apache configuration
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Optional pretty URLs: /dashboard resolves to /dashboard.php when the file exists.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.php -f
+  RewriteRule ^(.+?)/?$ $1.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Never serve application internals, configuration, SQL files or uploaded documents directly.
+RedirectMatch 403 ^/(config|includes|database|storage|tools)(/|$)
